@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            display: inline-block;
+            padding: 20px;
+            border: 2px solid #000;
+            border-radius: 10px;
+        }
+        .choices button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+        }
+        #outcome {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+    </style>
+</head> 
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        <div class="choices">
+            <button id="rock" class="choice">Rock</button>
+            <button id="paper" class="choice">Paper</button>
+            <button id="scissors" class="choice">Scissors</button>
+        </div>
+        <div class="result">
+            <p id="user-choice">Your Choice: </p>
+            <p id="computer-choice">Computer's Choice: </p>
+            <h2 id="outcome">Make your move!</h2>
+        </div>
+    </div>  
+</body>
+<script>
+    // JavaScript code
+    const choices = ['Rock', 'Paper', 'Scissors'];
+    const buttons = document.querySelectorAll('.choice');
+    const userChoiceDisplay = document.getElementById('user-choice');
+    const computerChoiceDisplay = document.getElementById('computer-choice');
+    const outcomeDisplay = document.getElementById('outcome');
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const userChoice = button.id.charAt(0).toUpperCase() + button.id.slice(1);
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            userChoiceDisplay.textContent = `Your Choice: ${userChoice}`;
+            computerChoiceDisplay.textContent = `Computer's Choice: ${computerChoice}`;
+            determineOutcome(userChoice, computerChoice);
+        });
+    });
+
+    function determineOutcome(userChoice, computerChoice) {
+        if (userChoice === computerChoice) {
+            outcomeDisplay.textContent = "It's a tie!";
+        } else if (
+            (userChoice === 'Rock' && computerChoice === 'Scissors') ||
+            (userChoice === 'Paper' && computerChoice === 'Rock') ||
+            (userChoice === 'Scissors' && computerChoice === 'Paper')
+        ) {
+            outcomeDisplay.textContent = "You win!";
+        } else {
+            outcomeDisplay.textContent = "You lose!";
+        }
+    }
+
+</script>
+</html>
